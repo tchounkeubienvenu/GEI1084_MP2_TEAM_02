@@ -1,0 +1,8 @@
+GPU = NVIDIA GeForce RTX 2080 Ti
+CUDA Toolkit = 11.2
+IDE/compiler = Visual Studio 2019 / MSVC 19.29
+Architecture = compute_75,sm_75
+Warm-up count = 5
+Measurement repetitions = 50
+Timing boundaries = Evenements CUDA places dans le stream par defaut, autour de chaque lancement mesure : un seul noyau (lignes k_*), la chaine complete des noyaux (lignes chain_*), copie H2D + noyaux + copie D2H (lignes end_to_end_*), et pour la V4 le lot complet de 64 travaux sur 1, 2 ou 4 streams. Chaque mesure est une repetition independante ; le fichier donne la moyenne, le minimum et le maximum des 50 mesures.
+Notes = Le resultat est valide contre MATLAB avant tout chronometrage ; un programme dont le resultat est faux refuse de chronometrer. Compilation : nvcc -O2 -arch=sm_75 -lineinfo. Les memes donnees (realisation figee par SEED) servent a toutes les mesures.

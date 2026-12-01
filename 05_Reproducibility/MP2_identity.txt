@@ -1,0 +1,5 @@
+MP2_TOKEN =
+SEED =
+TEAM =
+
+Do NOT include the original 8-digit permanent-code portion.

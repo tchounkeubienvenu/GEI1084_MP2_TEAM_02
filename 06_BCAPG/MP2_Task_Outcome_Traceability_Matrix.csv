@@ -1,0 +1,59 @@
+﻿Task_ID,Phase,Required_outcome,Mandatory_report_location,Required_supporting_evidence,Rubric_IDs_supported
+MODEL.1,Problem formulation,Explain received-signal model; derive ZF and NSE2; interpret why approximation requires validation,§1-§2,Report equations/narrative,C3; I1
+INIT.1,Reference/reproducibility,Run/inspect supplied MATLAB; record dimensions/reference metrics; verify layout convention; freeze TOKEN/SEED realization,§3,05_Reproducibility/MP2_identity.txt; report baseline table,TC1; C3
+V1.1,V1,State and verify all V1 matrix dimensions,§4.1,Report equations/dimension table,TC2; C2; C3
+V1.2,V1,Design and draw the generic device-resident multi-kernel dataflow,§4.2,Report dataflow figure; 02_CUDA/V1/README_V1.md,TC2; D2; C2
+V1.3,V1,Implement generic products and preserve device residency,§4.2,02_CUDA/V1/src/*,TC2
+V1.4,V1,"Validate D^-1, T1, T2 and A^-1_(2) against MATLAB",§4.3,03_Validation/MATLAB_Comparison/v1_validation.csv,TC2; A1
+V1.5,V1,Run memcheck and interpret what a clean result establishes,§4.4,03_Validation/Sanitizer/v1_memcheck.txt,TC2; R2
+V1.6,V1,Measure stage and end-to-end V1 timing,§4.5,04_Performance/CUDA_Events/v1_timing.csv,A2
+V1.7,V1,Profile one representative generic kernel,§4.5,04_Performance/Nsight_Compute/v1_ncu_summary.csv; native report if available,A2
+V1.8,V1,Diagnose dominant cost and structural weakness motivating V2,§4.6,Report analysis,L1; A3; I1
+V2.1,V2,Derive the element-wise diagonal-scaling expressions,§5.1,Report derivation,L2; C3
+V2.2,V2,Quantify dense-GEMM versus diagonal-scaling work,§5.4,Report complexity table/calculation,A1; L2
+V2.3,V2,Propose at least two credible CUDA organizations,§5.2,Report alternatives table/diagram,D1; D2
+V2.4,V2,"Select, justify and implement one V2 organization",§5.3,Report justification; 02_CUDA/V2/src/*,D2; L2; I4
+V2.5,V2,Validate V2 against MATLAB and V1,§5.5,03_Validation/MATLAB_Comparison/v2_validation.csv,TC3; A1
+V2.6,V2,Measure/profile V2 and compare it with V1,§5.6,04_Performance/CUDA_Events/v2_timing.csv; 04_Performance/Nsight_Compute/v2_ncu_summary.csv,A2; D3
+V2.7,V2,Explain theoretical work reduction versus measured speedup,§5.7,Report analysis,A3; A4
+V2.8,V2,Identify remaining traffic/boundaries that motivate V3,§5.7,Report transition analysis,L3; I1
+V3.1,V3,"Expose V2 intermediates, global traffic and kernel boundaries",§6.1,Report dataflow/traffic table,D2; L3
+V3.2,V3,Propose at least two fusion boundaries,§6.2,Report candidate table/diagram,D1; D2
+V3.3,V3,Analyze benefits/risks of each fusion candidate,§6.2,Report trade-off analysis,D2
+V3.4,V3,"Select, justify and implement one fused design",§6.3,Report justification; 02_CUDA/V3/src/*,D2; L3; I4
+V3.5,V3,Validate V3 against MATLAB and V2,§6.5,03_Validation/MATLAB_Comparison/v3_validation.csv,TC4; A1
+V3.6,V3,Quantify kernel-count/intermediate-storage changes,§6.4,Report V2/V3 comparison table,A2; D3
+V3.7,V3,Measure/profile V3 and compare it with V2,§6.6,04_Performance/CUDA_Events/v3_timing.csv; 04_Performance/Nsight_Compute/v3_ncu_summary.csv,A2; D3
+V3.8,V3,"Interpret the result, including a negative optimization result",§6.7,Report analysis,A3; A4; L3
+V4.1,V4,Define r physically/computationally and explain job independence,§7.1,Report definition/dataflow,C3; I1
+V4.2,V4,Choose and justify a deterministic batch B,§7.2,Report; 05_Reproducibility/MP2_identity.txt or batch config,TC5; D2
+V4.3,V4,"Design 1-, 2- and 4-stream schedules for the same batch",§7.3,Report schedule diagrams; 02_CUDA/V4/README_V4.md,D1; D2
+V4.4,V4,"Identify ordering, event and synchronization requirements",§7.4,Report dependency diagram; source excerpts,L4; I4; R2
+V4.5,V4,Implement the 1/2/4-stream versions without changing the algorithm,§7.3-§7.4,02_CUDA/V4/src/*,TC5
+V4.6,V4,Validate every batch job for every required configuration,§7.5,03_Validation/MATLAB_Comparison/v4_batch_validation.csv,TC5; A1
+V4.7,V4,Measure batch time and calculate throughput for 1/2/4 streams,§7.6-§7.7,04_Performance/V4_Throughput/v4_1stream.csv; v4_2stream.csv; v4_4stream.csv; v4_throughput_summary.csv,A2
+V4.8,V4,Analyze scaling/saturation without claiming unproven overlap,§7.8,Report analysis,A3; L4
+V4.9,V4,Recommend a stream configuration and state when it could change,§7.8,Report recommendation,A4; D4
+SYS.1,System validation,Prove that CUDA optimization preserves the NSE2 detector result,§8,03_Validation/System_Level/ber_evm_summary.csv; constellation figures/data; system_validation_summary.txt,TC6; A1; A3
+PERF.1,Consolidated analysis,Build and interpret one V1-V4 performance comparison,§9,Report consolidated table; 04_Performance/*,A1; A2; A3; A4
+DEC.1,Architecture decision,Compare V1-V4 with explicit criteria and make a future-aware recommendation,§10,Report engineering decision table,D1; D2; D3; D4
+LIM.1,Limitations/improvement,Synthesize limitations and improvements across V1-V4,§11,Report limitation/improvement synthesis,L1; L2; L3; L4
+RESP.1A,Responsibility,Analyze at least three defect-to-consequence chains,§14.1,Report failure/consequence table; 06_BCAPG/engineering_responsibility_checklist.csv,R1
+RESP.1B,Responsibility,Design correctness-first release/validation gates and regression plan,§14.2,Report release-gate flow/checklist; engineering_responsibility_checklist.csv,R2
+RESP.1C,Responsibility,"State demonstrated scope, unvalidated deployment claims and known limitations",§14.3,Report known-limitations statement,R3
+SUS.1A,Impacts/mitigation,Build project-specific causal chains for at least four environmental/social/human/safety impacts,§15.1,Report impact-chain table; 06_BCAPG/impact_mitigation_matrix.csv,S1
+SUS.1B,Impacts/mitigation,Compare at least three realistic mitigation/deployment alternatives using explicit criteria,§15.2,Report mitigation decision matrix; impact_mitigation_matrix.csv,S2
+SUS.1C,Impacts/mitigation,Select and justify a mitigation for a stated deployment scenario; identify residual risk,§15.3,Report recommendation; impact_mitigation_matrix.csv,S3
+ETH.1A,Ethics/professionalism,"Document provenance, modifications, attribution and licensing for reused resources",§16.1,Report provenance table; 06_BCAPG/provenance_and_assistance.csv; repository information,E1
+ETH.1B,Ethics/professionalism,"Disclose external/AI assistance and independent verification, when applicable",§16.2,Report declaration; provenance_and_assistance.csv,E2
+ETH.1C,Ethics/professionalism,Explain measurement-integrity controls and honest retention of negative results,§16.3,Report integrity statement; raw CSV/log evidence,E3
+ECO.1A,Economics,"Define deployment scenario, horizon and acquisition/development/operation/lifecycle assumptions",§17.1,Report assumption table; 06_BCAPG/gpu_fpga_cost_benefit.csv,EC1
+ECO.1B,Economics,Compare GPU/FPGA lifecycle cost dimensions and engineering benefits,§17.2,Report lifecycle cost-benefit matrix; gpu_fpga_cost_benefit.csv,EC2
+ECO.1C,Economics,Perform sensitivity-aware economic recommendation and state reversal condition,§17.3,Report recommendation/sensitivity; gpu_fpga_cost_benefit.csv,EC3
+INFO.1A,Autonomous learning,"Identify substantive knowledge gaps for V2, V3, V4 and broader analysis",§18.1,Report knowledge-gap list; 06_BCAPG/learning_information_log.csv,I1
+INFO.1B,Autonomous learning,Search for and select technically credible/relevant sources; justify why each retained source is appropriate for the question,§18.2,Report source-selection table; 06_BCAPG/learning_information_log.csv,I2
+INFO.1C,Autonomous learning,"Critically assess retained sources: scope, assumptions, limitations, conflicts and applicability to the MP2 decision",§18.3,Report source-critique table; 06_BCAPG/learning_information_log.csv,I3
+INFO.1D,Autonomous learning,"Show how acquired knowledge changed, rejected or refined an actual design or engineering-analysis decision",§18.4,Report decision examples; 06_BCAPG/learning_information_log.csv,I4
+INFO.1E,Autonomous learning,"Maintain the complete traceable learning log from question to source, critique, application and result",§18.5,06_BCAPG/learning_information_log.csv,I5
+TEAM.1,Teamwork,"Document individual contributions, matrix and integration/dependencies",§12,06_BCAPG/individual_contributions.pdf; contribution_matrix.csv,T1; T2; T3
+COMM.1,Communication,Make report/deliverables professionally organized and reproducible,Whole report; §13,Report; README.md; repository/deliverable structure,C1; C2; C3; C4

@@ -1,0 +1,14 @@
+# Produits de compilation, caches et fichiers de travail (non remis)
+build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+.vs/
+x64/
+Debug/
+Release/
+scripts_poste/
+03_Validation/MATLAB_Comparison/data/realisation.mat

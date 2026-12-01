@@ -1,0 +1,17 @@
+GEI1084 - Mini-projet 2 - Equipe 02 : compilation
+
+Environnement : Windows, invite "x64 Native Tools Command Prompt for VS 2019" (MSVC 19.29, x64),
+CUDA Toolkit 11.2, GPU NVIDIA GeForce RTX 2080 Ti (capacite de calcul 7.5).
+
+Toutes les commandes se tapent depuis la racine du dossier GEI1084_MP2_TEAM_02.
+
+mkdir build
+nvcc -O2 -arch=sm_75 02_CUDA\common\mp2_identity.cpp -o build\mp2_identity.exe
+nvcc -O2 -arch=sm_75 -lineinfo 02_CUDA\V1\src\mp2_v1.cu -o build\mp2_v1.exe
+nvcc -O2 -arch=sm_75 -lineinfo 02_CUDA\V2\src\mp2_v2.cu -o build\mp2_v2.exe
+nvcc -O2 -arch=sm_75 -lineinfo 02_CUDA\V3\src\mp2_v3.cu -o build\mp2_v3.exe
+nvcc -O2 -arch=sm_75 -lineinfo 02_CUDA\V4\src\mp2_v4.cu -o build\mp2_v4.exe
+
+-arch=sm_75 produit le code compute_75 et sm_75.
+Chaque version est un seul fichier .cu. Les quatre versions incluent 02_CUDA\common\mp2_common.h,
+qui inclut 02_CUDA\common\lab5_identity.h (fichier fourni au laboratoire 5, non modifie).

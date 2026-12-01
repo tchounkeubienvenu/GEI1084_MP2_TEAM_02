@@ -1,0 +1,48 @@
+GEI1084 - Mini-projet 2 - Equipe 02 : execution
+
+Les programmes se lancent depuis la racine du dossier GEI1084_MP2_TEAM_02, apres la compilation
+decrite dans build_instructions.txt. Les commandes MATLAB se tapent dans la fenetre de commandes de MATLAB,
+dans le dossier 02_CUDA\MATLAB (Communications Toolbox requise).
+
+1. Identite d'execution (regle du laboratoire 5)
+   set GEI1084_PC8=12345678
+   (les huit chiffres d'exemple sont remplaces par ceux du code permanent)
+   build\mp2_identity.exe
+   -> ecrit 05_Reproducibility\MP2_identity.txt (MP2_TOKEN, SEED, TEAM). Le code permanent n'est ecrit nulle part.
+
+2. Realisation MATLAB figee
+   mp2_reference
+   -> graine SEED, canal H 256 x 32, 192 000 bits, bruit ; ecrit dans 03_Validation\MATLAB_Comparison\data
+      A, D^-1, T1, T2 et A^-1_(2) (double, rangement par lignes), le lot de 64 matrices de la V4
+      et sa reference, layout_check.bin et realisation.mat.
+   Une seconde execution ajoute une ligne identique (sauf l'heure) a 05_Reproducibility\reproducibility_check.txt.
+
+3. Validation numerique, dans cet ordre (la V2 se compare a la V1, la V3 a la V2)
+   build\mp2_v1.exe validate
+   build\mp2_v2.exe validate
+   build\mp2_v3.exe validate
+   build\mp2_v4.exe validate
+   -> 03_Validation\MATLAB_Comparison\v1_validation.csv a v3_validation.csv, v4_batch_validation.csv,
+      layout_check.txt. Critere PASS : erreur relative de Frobenius <= 1e-5 et erreur maximale
+      <= 1e-5 x la plus grande valeur absolue de la reference.
+
+4. Compute Sanitizer
+   compute-sanitizer --tool memcheck build\mp2_v1.exe validate > 03_Validation\Sanitizer\v1_memcheck.txt 2>&1
+   (de meme pour v2, v3 et v4)
+
+5. Chronometrage (5 echauffements, 50 mesures)
+   build\mp2_v1.exe timing
+   build\mp2_v2.exe timing
+   build\mp2_v3.exe timing
+   build\mp2_v4.exe timing
+   -> 04_Performance\CUDA_Events\v1_timing.csv a v3_timing.csv ;
+      04_Performance\V4_Throughput\v4_1stream.csv, v4_2stream.csv, v4_4stream.csv, v4_throughput_summary.csv
+
+6. Nsight Compute (invite en mode administrateur)
+   ncu --set full -f -o 04_Performance\Nsight_Compute\v1_profile build\mp2_v1.exe validate
+   ncu -i 04_Performance\Nsight_Compute\v1_profile.ncu-rep --page details --csv > 04_Performance\Nsight_Compute\v1_ncu_details.csv
+   (de meme pour v2 et v3 ; avec le format regional "Anglais (Etats-Unis)" de Windows pour l'export)
+
+7. Validation au niveau du systeme
+   mp2_system_validation
+   -> 03_Validation\System_Level\ber_evm_summary.csv, system_validation_summary.txt et les constellations.
