@@ -1,13 +1,4 @@
-// mp2_v4.cu
 // GEI1084, mini-projet 2, equipe 02 : V4, lot de B travaux independants et streams CUDA.
-//
-// Un travail r (r = 0 a B - 1) est une matrice A(r) = H(r)^T H(r), produite par MATLAB pour un canal
-// H(r) independant. Pour chaque travail : copie de A(r) vers le GPU, noyau fusionne de la V3,
-// copie de A^-1_(2)(r) vers l'hote. Le meme lot passe avec 1, 2 et 4 streams ; le travail r va dans
-// le stream r modulo S. Les trois operations d'un travail restent dans l'ordre parce qu'elles sont
-// dans le meme stream. Deux travaux n'ont aucune dependance entre eux : il n'y a pas d'evenement
-// entre streams, et une seule attente a la fin du lot.
-// La memoire de l'hote est epinglee (cudaMallocHost) pour que les copies asynchrones le soient vraiment.
 //
 // Utilisation, depuis la racine GEI1084_MP2_TEAM_02 :
 //   build\mp2_v4.exe validate   valide les B travaux pour 1, 2 et 4 streams, ecrit v4_batch_validation.csv
@@ -96,10 +87,10 @@ int main(int argc, char** argv)
 
     const size_t total = static_cast<size_t>(B) * NE * sizeof(float);
     Lot L;
-    CUDA_CHECK(cudaMallocHost(&L.hA, total));
-    CUDA_CHECK(cudaMallocHost(&L.hR, total));
-    CUDA_CHECK(cudaMalloc(&L.dA, total));
-    CUDA_CHECK(cudaMalloc(&L.dR, total));
+    CUDA_CHECK(cudaMallocHost((void**)&L.hA, total));
+    CUDA_CHECK(cudaMallocHost((void**)&L.hR, total));
+    CUDA_CHECK(cudaMalloc((void**)&L.dA, total));
+    CUDA_CHECK(cudaMalloc((void**)&L.dR, total));
     for (size_t x = 0; x < static_cast<size_t>(B) * NE; ++x) L.hA[x] = static_cast<float>(A_lot[x]);
 
     const int configs[3] = {1, 2, 4};
@@ -113,15 +104,17 @@ int main(int argc, char** argv)
             std::vector<cudaStream_t> s = creer_streams(S);
             std::vector<Erreur> e = valider_lot(L, s, ref);
             int n_ok = 0;
-            double pire = 0.0;
+            double pire = 0.0, pire_abs = 0.0;
             for (int r = 0; r < B; ++r) {
                 csv << r << "," << nom_config(S) << "," << e[r].max_abs << "," << e[r].rel_frob << ","
                     << statut(e[r].pass) << "\n";
                 if (e[r].pass) ++n_ok;
                 pire = std::max(pire, e[r].rel_frob);
+                pire_abs = std::max(pire_abs, e[r].max_abs);
             }
             std::cout << "  " << nom_config(S) << " : " << n_ok << " travaux PASS sur " << B
-                      << ", pire erreur relative " << std::scientific << std::setprecision(3) << pire << std::endl;
+                      << ", pire erreur relative " << std::scientific << std::setprecision(3) << pire
+                      << ", pire erreur maximale " << pire_abs << std::endl;
             tout_ok &= (n_ok == B);
             detruire_streams(s);
         }
@@ -136,10 +129,10 @@ int main(int argc, char** argv)
             // Validation du lot avant toute mesure : un resultat faux n'est pas chronometre.
             std::vector<Erreur> e = valider_lot(L, s, ref);
             bool ok = true;
-            double pire = 0.0;
+            double pire = 0.0;   // plus grande erreur maximale des B travaux (colonne max_error)
             for (int r = 0; r < B; ++r) {
                 ok &= e[r].pass;
-                pire = std::max(pire, e[r].rel_frob);
+                pire = std::max(pire, e[r].max_abs);
             }
             if (!ok) {
                 std::cout << "V4 : " << nom_config(S) << " donne un resultat faux, chronometrage refuse." << std::endl;

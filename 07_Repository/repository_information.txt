@@ -1,0 +1,10 @@
+Equipe 02 : depot Git
+
+Adresse de notre depot : https://github.com/tchounkeubienvenu/GEI1084_MP2_TEAM_02
+
+
+Chaque membre a depose son volet dans un commit a son nom :
+  78812f5  volet C (Blandine Youbi Djomo)
+  2fbf949  volet B (Silvio Owen Zongo)
+  454d929  volet A (Paniole Yanzeu Faleu)
+

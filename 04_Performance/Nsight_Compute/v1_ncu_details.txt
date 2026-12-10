@@ -1,0 +1,4 @@
+[19160] mp2_v1.exe@127.0.0.1
+  k_extract(const float *, float *, float *, int) (2, 2, 1)x(16, 16, 1), Context 1, Stream 7, Device 0, CC 7.5
+    Section: GPU Speed Of Light Throughput
+==ERROR== Failed to handle input report: bad conversion

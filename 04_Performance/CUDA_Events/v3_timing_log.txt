@@ -1,0 +1,4 @@
+V3 : MP2_TOKEN=L5-BD754588,SEED=1031095688
+  k_nse2_fused               moyenne 0.0166 ms  (min 0.0062, max 0.0527)
+  end_to_end_H2D_kernel_D2H  moyenne 0.0726 ms  (min 0.0540, max 0.5849)
+V3 chronometrage : termine (5 echauffements, 50 mesures)

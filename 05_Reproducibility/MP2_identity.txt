@@ -1,5 +1,5 @@
-MP2_TOKEN =
-SEED =
-TEAM =
+MP2_TOKEN = L5-BD754588
+SEED = 1031095688
+TEAM = 02
 
 Do NOT include the original 8-digit permanent-code portion.

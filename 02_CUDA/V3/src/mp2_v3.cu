@@ -1,13 +1,4 @@
-// mp2_v3.cu
 // GEI1084, mini-projet 2, equipe 02 : V3, noyau fusionne.
-//
-// Un seul noyau calcule chaque element de A^-1_(2) directement a partir de A :
-//   A^-1_(2)(i, i) = 1 / A(i, i)
-//   A^-1_(2)(i, j) = - (d(i) * A(i, j)) * d(j)   pour i different de j, avec d(i) = 1 / A(i, i)
-// Aucun tableau intermediaire (D^-1, E, T1, T2) n'est ecrit en memoire globale : un lancement au lieu
-// de quatre. En contrepartie, chaque thread recalcule d(i) et d(j) (deux divisions).
-// L'ordre des multiplications est celui de la V2 (T1 = d(i) E(i, j), puis T2 = T1 d(j)).
-// Matrices K x K en float, rangees par lignes.
 //
 // Utilisation, depuis la racine GEI1084_MP2_TEAM_02 :
 //   build\mp2_v3.exe validate   comparaison avec MATLAB et avec la V2, ecrit v3_validation.csv et data/Ainv2_v3.bin
@@ -47,8 +38,8 @@ int main(int argc, char** argv)
 
     const size_t octets = NE * sizeof(float);
     float *dA, *dR;
-    CUDA_CHECK(cudaMalloc(&dA, octets));
-    CUDA_CHECK(cudaMalloc(&dR, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dA, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dR, octets));
     CUDA_CHECK(cudaMemcpy(dA, hA.data(), octets, cudaMemcpyHostToDevice));
 
     dim3 bloc(BS, BS);

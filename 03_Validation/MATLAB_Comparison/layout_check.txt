@@ -1,0 +1,4 @@
+Controle de la convention d'echange MATLAB vers C (rangement par lignes)
+Element (2, 5) lu par le C : 69 (attendu 69)
+Element (5, 2) lu par le C : 162 (attendu 162)
+Resultat : OK, aucune transposition

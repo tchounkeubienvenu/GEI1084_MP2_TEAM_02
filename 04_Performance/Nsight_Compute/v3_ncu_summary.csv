@@ -1,0 +1,12 @@
+﻿kernel,metric,label,value,unit,interpretation
+all,mp2_token,MP2_TOKEN,L5-BD754588,,profil pris sur build\mp2_v3.exe validate
+all,seed,SEED,1031095688,,
+k_nse2_fused,grid_dimensions,Grid Size,"(2, 2, 1)",blocs,4 blocs
+k_nse2_fused,block_dimensions,Block Size,"(16, 16, 1)",threads,"256 threads par bloc, donc 1024 threads : un par élément de la matrice 32 x 32"
+k_nse2_fused,kernel_duration,Duration,2.27,us,"durée du noyau seul, sans le coût du lancement"
+k_nse2_fused,registers_per_thread,Registers Per Thread,17,register/thread,peu de registres : le calcul par thread est très court
+k_nse2_fused,occupancy_metric,Theoretical Occupancy,100,%,le noyau pourrait remplir un SM
+k_nse2_fused,occupancy_metric,Achieved Occupancy,23.68,%,la grille de 4 blocs est trop petite pour remplir le GPU
+k_nse2_fused,memory_throughput_indicator,Memory Throughput,1.23,%,la mémoire est très peu sollicitée
+k_nse2_fused,SM_or_compute_utilization,Compute (SM) Throughput,0.21,%,le GPU est presque inoccupé pendant le noyau
+k_nse2_fused,executed_instructions,Executed Instructions,1632,inst,nombre d'instructions exécutées par le noyau

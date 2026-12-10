@@ -1,0 +1,14 @@
+GEI1084 mini-projet 2, equipe 02 : validation au niveau du systeme (SYS.1)
+MP2_TOKEN = L5-BD754588
+SEED = 1031095688
+Meme realisation pour tous les detecteurs : canal H 256 x 32, 192000 bits, SNR 15 dB par bit
+Critere : meme nombre de bits faux que le NSE2 MATLAB (binaire et Gray), ecart d'EVM RMS <= 0,01 point
+
+ZF exact (MATLAB)  : 0 erreurs (binaire), 0 erreurs (Gray), EVM RMS 4.8158 %, EVM max 15.5958 %
+NSE2 (MATLAB)      : 0 erreurs (binaire), 0 erreurs (Gray), EVM RMS 20.0905 %, EVM max 67.8929 %
+NSE2 CUDA V1       : 0 erreurs (binaire), 0 erreurs (Gray), EVM RMS 20.0905 %, EVM max 67.8929 %
+NSE2 CUDA V2       : 0 erreurs (binaire), 0 erreurs (Gray), EVM RMS 20.0905 %, EVM max 67.8929 %
+NSE2 CUDA V3       : 0 erreurs (binaire), 0 erreurs (Gray), EVM RMS 20.0905 %, EVM max 67.8929 %
+
+Ecart d'EVM RMS du NSE2 par rapport au ZF exact : 15.2747 point(s)
+Resultat : PASS, les trois versions CUDA donnent le meme detecteur que le NSE2 MATLAB

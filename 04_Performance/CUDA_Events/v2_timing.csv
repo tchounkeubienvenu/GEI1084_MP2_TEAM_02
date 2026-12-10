@@ -1,0 +1,7 @@
+stage,warmup,repetitions,mean_ms,min_ms,max_ms
+k_extract_vec,5,50,1.734016e-02,6.144000e-03,3.833600e-02
+k_scale_rows,5,50,1.812480e-02,6.144000e-03,6.508800e-02
+k_scale_cols,5,50,1.774592e-02,6.144000e-03,5.363200e-02
+k_subtract_diag,5,50,1.720128e-02,6.144000e-03,3.712000e-02
+chain_4_kernels,5,50,4.070272e-02,2.505600e-02,6.467200e-02
+end_to_end_H2D_chain_D2H,5,50,7.416512e-02,6.761600e-02,1.055360e-01

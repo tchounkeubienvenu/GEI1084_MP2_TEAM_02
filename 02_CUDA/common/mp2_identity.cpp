@@ -1,9 +1,8 @@
-// mp2_identity.cpp
-// GEI1084, mini-projet 2, equipe 02 : derive MP2_TOKEN et SEED des huit chiffres du code permanent,
+// derive MP2_TOKEN et SEED des huit chiffres du code permanent,
 // avec la regle du laboratoire 5 (lab5_identity.h, non modifie), puis ecrit 05_Reproducibility/MP2_identity.txt.
 // Les huit chiffres sont lus dans la variable d'environnement GEI1084_PC8 et ne sont ecrits nulle part.
 //
-// Utilisation, depuis la racine GEI1084_MP2_TEAM_02 :
+// Utilisation, depuis la racine du repertoire de travail :
 //   build\mp2_identity.exe
 
 #include <fstream>

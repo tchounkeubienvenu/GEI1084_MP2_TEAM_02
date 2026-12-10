@@ -15,3 +15,8 @@ nvcc -O2 -arch=sm_75 -lineinfo 02_CUDA\V4\src\mp2_v4.cu -o build\mp2_v4.exe
 -arch=sm_75 produit le code compute_75 et sm_75.
 Chaque version est un seul fichier .cu. Les quatre versions incluent 02_CUDA\common\mp2_common.h,
 qui inclut 02_CUDA\common\lab5_identity.h (fichier fourni au laboratoire 5, non modifie).
+
+Les programmes sont compiles sans l'option --default-stream : le stream par defaut garde son comportement
+habituel (legacy). La mesure du lot de la V4 en depend : ses deux evenements sont places dans le stream par
+defaut, qui attend la fin du travail des streams crees par cudaStreamCreate. Avec --default-stream per-thread,
+cette attente disparaitrait et le temps mesure pour le lot serait trop court.

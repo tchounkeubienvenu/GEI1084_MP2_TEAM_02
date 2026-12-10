@@ -1,7 +1,6 @@
-// mp2_common.h
-// GEI1084, mini-projet 2, equipe 02 : outils communs aux versions V1 a V4.
+// outils communs aux versions V1 a V4.
 // Lecture des fichiers de MATLAB, calcul des erreurs, ecriture des CSV, chronometrage par evenements CUDA.
-// Tous les chemins sont relatifs a la racine du dossier GEI1084_MP2_TEAM_02 :
+// Tous les chemins sont relatifs a la racine du dossier de travail :
 // les programmes se lancent depuis cette racine.
 #pragma once
 

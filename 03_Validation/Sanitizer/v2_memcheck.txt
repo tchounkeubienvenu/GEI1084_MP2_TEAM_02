@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+V2 : MP2_TOKEN=L5-BD754588,SEED=1031095688
+  D_inv          erreur max 3.360e-10  erreur relative 3.909e-08  PASS
+  T1             erreur max 2.562e-08  erreur relative 5.575e-08  PASS
+  T2             erreur max 1.192e-10  erreur relative 7.492e-08  PASS
+  A_inv2         erreur max 3.360e-10  erreur relative 4.491e-08  PASS
+  A_inv2_vs_V1   erreur max 0.000e+00  erreur relative 0.000e+00  PASS
+V2 validation : PASS
+========= ERROR SUMMARY: 0 errors

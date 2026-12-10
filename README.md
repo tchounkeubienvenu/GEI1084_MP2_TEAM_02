@@ -2,7 +2,7 @@
 
 Accélération CUDA de la détection ZF basée sur la série de Neumann d'ordre 2, pour la liaison montante d'un système MIMO massif (256 antennes, 32 utilisateurs, 4-QAM, SNR de 15 dB par bit).
 
-Équipe : Bienvenu, Paniol, Owen, Blandine.
+Équipe 02 : Bienvenu, Paniol, Owen, Blandine.
 
 ## Organisation du dossier
 

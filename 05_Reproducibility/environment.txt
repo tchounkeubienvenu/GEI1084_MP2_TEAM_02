@@ -1,0 +1,23 @@
+GEI1084 mini-projet 2, equipe 02 : environnement d'execution 
+ 
+[GPU] 
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA GeForce RTX 2080 Ti, 576.57, 11264 MiB, 7.5
+[CUDA Toolkit] 
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2021 NVIDIA Corporation
+Built on Sun_Feb_14_22:08:44_Pacific_Standard_Time_2021
+Cuda compilation tools, release 11.2, V11.2.152
+Build cuda_11.2.r11.2/compiler.29618528_0
+[Compilateur hote] 
+Compilateur d'optimisation Microsoft (R) C/C++ versionÿ19.29.30152 pour x64
+[Compute Sanitizer] 
+NVIDIA (R) Compute Sanitizer
+Copyright (c) 2020-2021 NVIDIA Corporation
+Version 2020.3.1
+[Nsight Compute] 
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)
+[Options de compilation] 
+nvcc -O2 -arch=sm_75 -lineinfo (compute_75, sm_75), x64 

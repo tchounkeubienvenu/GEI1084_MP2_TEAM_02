@@ -1,13 +1,4 @@
-// mp2_v2.cu
-// GEI1084, mini-projet 2, equipe 02 : V2, version qui tient compte de la structure diagonale.
-//
-// D^-1 est diagonale, donc :
-//   (D^-1 E)(i, j)  = d(i) * E(i, j)       mise a l'echelle des lignes
-//   (T1 D^-1)(i, j) = T1(i, j) * d(j)      mise a l'echelle des colonnes
-// avec d(i) = 1 / A(i, i). Les deux produits generiques de la V1 (K multiplications par element)
-// deviennent deux mises a l'echelle (une multiplication par element). D^-1 est gardee comme un
-// vecteur de K valeurs. Memes frontieres de noyaux que la V1 : quatre lancements.
-// Matrices K x K en float, rangees par lignes.
+// mini-projet 2, equipe 02 : V2, version qui tient compte de la structure diagonale.
 //
 // Utilisation, depuis la racine GEI1084_MP2_TEAM_02 :
 //   build\mp2_v2.exe validate   comparaison avec MATLAB et avec la V1, ecrit v2_validation.csv et data/Ainv2_v2.bin
@@ -72,12 +63,12 @@ int main(int argc, char** argv)
 
     const size_t octets = NE * sizeof(float);
     float *dA, *dd, *dE, *dT1, *dT2, *dR;
-    CUDA_CHECK(cudaMalloc(&dA, octets));
-    CUDA_CHECK(cudaMalloc(&dd, K * sizeof(float)));
-    CUDA_CHECK(cudaMalloc(&dE, octets));
-    CUDA_CHECK(cudaMalloc(&dT1, octets));
-    CUDA_CHECK(cudaMalloc(&dT2, octets));
-    CUDA_CHECK(cudaMalloc(&dR, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dA, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dd, K * sizeof(float)));
+    CUDA_CHECK(cudaMalloc((void**)&dE, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dT1, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dT2, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dR, octets));
     CUDA_CHECK(cudaMemcpy(dA, hA.data(), octets, cudaMemcpyHostToDevice));
 
     dim3 bloc(BS, BS);

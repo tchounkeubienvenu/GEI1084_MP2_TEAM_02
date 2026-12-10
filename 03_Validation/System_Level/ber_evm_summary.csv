@@ -1,0 +1,6 @@
+detector,bit_errors_binary,ber_binary,bit_errors_gray,ber_gray,rms_evm_percent,max_evm_percent,delta_rms_evm_vs_nse2_matlab,status
+zf_exact,0,0.000000e+00,0,0.000000e+00,4.815847,15.595839,-1.527e+01,REFERENCE
+nse2_matlab,0,0.000000e+00,0,0.000000e+00,20.090508,67.892912,0.000e+00,REFERENCE
+nse2_cuda_v1,0,0.000000e+00,0,0.000000e+00,20.090508,67.892917,-4.129e-08,PASS
+nse2_cuda_v2,0,0.000000e+00,0,0.000000e+00,20.090508,67.892917,-4.129e-08,PASS
+nse2_cuda_v3,0,0.000000e+00,0,0.000000e+00,20.090508,67.892917,-4.129e-08,PASS

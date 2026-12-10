@@ -1,0 +1,39 @@
+﻿kernel,metric,label,value,unit,interpretation
+all,mp2_token,MP2_TOKEN,L5-BD754588,,profil pris sur build\mp2_v1.exe validate
+all,seed,SEED,1031095688,,
+k_extract,grid_dimensions,Grid Size,"(2, 2, 1)",blocs,4 blocs
+k_extract,block_dimensions,Block Size,"(16, 16, 1)",threads,"256 threads par bloc, donc 1024 threads : un par élément de la matrice 32 x 32"
+k_extract,kernel_duration,Duration,4.45,us,"durée du noyau seul, sans le coût du lancement"
+k_extract,registers_per_thread,Registers Per Thread,18,register/thread,peu de registres : le calcul par thread est très court
+k_extract,occupancy_metric,Theoretical Occupancy,100,%,le noyau pourrait remplir un SM
+k_extract,occupancy_metric,Achieved Occupancy,24.65,%,la grille de 4 blocs est trop petite pour remplir le GPU
+k_extract,memory_throughput_indicator,Memory Throughput,1.29,%,la mémoire est très peu sollicitée
+k_extract,SM_or_compute_utilization,Compute (SM) Throughput,0.10,%,le GPU est presque inoccupé pendant le noyau
+k_extract,executed_instructions,Executed Instructions,912,inst,nombre d'instructions exécutées par le noyau
+k_gemm (T1 = D^-1 E),grid_dimensions,Grid Size,"(2, 2, 1)",blocs,4 blocs
+k_gemm (T1 = D^-1 E),block_dimensions,Block Size,"(16, 16, 1)",threads,"256 threads par bloc, donc 1024 threads : un par élément de la matrice 32 x 32"
+k_gemm (T1 = D^-1 E),kernel_duration,Duration,3.58,us,"durée du noyau seul, sans le coût du lancement"
+k_gemm (T1 = D^-1 E),registers_per_thread,Registers Per Thread,49,register/thread,"plus de registres que les autres noyaux, sans doute à cause de la boucle de 32 termes"
+k_gemm (T1 = D^-1 E),occupancy_metric,Theoretical Occupancy,100,%,le noyau pourrait remplir un SM
+k_gemm (T1 = D^-1 E),occupancy_metric,Achieved Occupancy,24.53,%,la grille de 4 blocs est trop petite pour remplir le GPU
+k_gemm (T1 = D^-1 E),memory_throughput_indicator,Memory Throughput,1.33,%,la mémoire est très peu sollicitée
+k_gemm (T1 = D^-1 E),SM_or_compute_utilization,Compute (SM) Throughput,1.33,%,le GPU est presque inoccupé pendant le noyau
+k_gemm (T1 = D^-1 E),executed_instructions,Executed Instructions,5824,inst,environ 9 fois plus que les noyaux de mise à l'échelle de la V2 (640)
+k_gemm (T2 = T1 D^-1),grid_dimensions,Grid Size,"(2, 2, 1)",blocs,4 blocs
+k_gemm (T2 = T1 D^-1),block_dimensions,Block Size,"(16, 16, 1)",threads,"256 threads par bloc, donc 1024 threads : un par élément de la matrice 32 x 32"
+k_gemm (T2 = T1 D^-1),kernel_duration,Duration,4.64,us,"durée du noyau seul, sans le coût du lancement"
+k_gemm (T2 = T1 D^-1),registers_per_thread,Registers Per Thread,49,register/thread,"plus de registres que les autres noyaux, sans doute à cause de la boucle de 32 termes"
+k_gemm (T2 = T1 D^-1),occupancy_metric,Theoretical Occupancy,100,%,le noyau pourrait remplir un SM
+k_gemm (T2 = T1 D^-1),occupancy_metric,Achieved Occupancy,24.02,%,la grille de 4 blocs est trop petite pour remplir le GPU
+k_gemm (T2 = T1 D^-1),memory_throughput_indicator,Memory Throughput,1.02,%,la mémoire est très peu sollicitée
+k_gemm (T2 = T1 D^-1),SM_or_compute_utilization,Compute (SM) Throughput,1.02,%,le GPU est presque inoccupé pendant le noyau
+k_gemm (T2 = T1 D^-1),executed_instructions,Executed Instructions,5824,inst,environ 9 fois plus que les noyaux de mise à l'échelle de la V2 (640)
+k_subtract,grid_dimensions,Grid Size,"(2, 2, 1)",blocs,4 blocs
+k_subtract,block_dimensions,Block Size,"(16, 16, 1)",threads,"256 threads par bloc, donc 1024 threads : un par élément de la matrice 32 x 32"
+k_subtract,kernel_duration,Duration,2.21,us,"durée du noyau seul, sans le coût du lancement"
+k_subtract,registers_per_thread,Registers Per Thread,16,register/thread,peu de registres : le calcul par thread est très court
+k_subtract,occupancy_metric,Theoretical Occupancy,100,%,le noyau pourrait remplir un SM
+k_subtract,occupancy_metric,Achieved Occupancy,24.71,%,la grille de 4 blocs est trop petite pour remplir le GPU
+k_subtract,memory_throughput_indicator,Memory Throughput,1.13,%,la mémoire est très peu sollicitée
+k_subtract,SM_or_compute_utilization,Compute (SM) Throughput,0.16,%,le GPU est presque inoccupé pendant le noyau
+k_subtract,executed_instructions,Executed Instructions,640,inst,nombre d'instructions exécutées par le noyau

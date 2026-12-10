@@ -1,12 +1,4 @@
-// mp2_v1.cu
-// GEI1084, mini-projet 2, equipe 02 : V1, reference CUDA generique et residente sur le GPU.
-//
-// Chaine de l'enonce (section 5.1) :
-//   D^-1 -> T1 = D^-1 E -> T2 = T1 D^-1 -> A^-1_(2) = D^-1 - T2
-// Trois noyaux, quatre lancements. Les produits sont faits par un produit matriciel generique
-// (un thread par element de sortie, mappage K1 du laboratoire 6), sans tenir compte du fait
-// que D^-1 est diagonale. Les matrices intermediaires restent sur le GPU d'un noyau au suivant.
-// Matrices K x K en float, rangees par lignes : l'element (i, j) est a l'indice i * K + j.
+// mini-projet 2, equipe 02 : V1
 //
 // Utilisation, depuis la racine GEI1084_MP2_TEAM_02 :
 //   build\mp2_v1.exe validate   comparaison avec MATLAB, ecrit v1_validation.csv et data/Ainv2_v1.bin
@@ -89,12 +81,12 @@ int main(int argc, char** argv)
 
     const size_t octets = NE * sizeof(float);
     float *dA, *dDinv, *dE, *dT1, *dT2, *dR;
-    CUDA_CHECK(cudaMalloc(&dA, octets));
-    CUDA_CHECK(cudaMalloc(&dDinv, octets));
-    CUDA_CHECK(cudaMalloc(&dE, octets));
-    CUDA_CHECK(cudaMalloc(&dT1, octets));
-    CUDA_CHECK(cudaMalloc(&dT2, octets));
-    CUDA_CHECK(cudaMalloc(&dR, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dA, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dDinv, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dE, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dT1, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dT2, octets));
+    CUDA_CHECK(cudaMalloc((void**)&dR, octets));
     CUDA_CHECK(cudaMemcpy(dA, hA.data(), octets, cudaMemcpyHostToDevice));
 
     dim3 bloc(BS, BS);

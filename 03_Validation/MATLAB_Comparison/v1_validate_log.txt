@@ -1,0 +1,9 @@
+V1 : MP2_TOKEN=L5-BD754588,SEED=1031095688
+  GPU : NVIDIA GeForce RTX 2080 Ti, capacite de calcul 7.5
+  Grille 2 x 2 blocs, bloc 16 x 16 threads, 4 lancements de noyau
+  Convention de rangement par lignes : OK
+  D_inv          erreur max 3.360e-10  erreur relative 3.909e-08  PASS
+  T1             erreur max 2.562e-08  erreur relative 5.575e-08  PASS
+  T2             erreur max 1.192e-10  erreur relative 7.492e-08  PASS
+  A_inv2         erreur max 3.360e-10  erreur relative 4.491e-08  PASS
+V1 validation : PASS

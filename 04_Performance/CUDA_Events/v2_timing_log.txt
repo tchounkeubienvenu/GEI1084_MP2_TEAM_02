@@ -1,0 +1,8 @@
+V2 : MP2_TOKEN=L5-BD754588,SEED=1031095688
+  k_extract_vec              moyenne 0.0173 ms  (min 0.0061, max 0.0383)
+  k_scale_rows               moyenne 0.0181 ms  (min 0.0061, max 0.0651)
+  k_scale_cols               moyenne 0.0177 ms  (min 0.0061, max 0.0536)
+  k_subtract_diag            moyenne 0.0172 ms  (min 0.0061, max 0.0371)
+  chain_4_kernels            moyenne 0.0407 ms  (min 0.0251, max 0.0647)
+  end_to_end_H2D_chain_D2H   moyenne 0.0742 ms  (min 0.0676, max 0.1055)
+V2 chronometrage : termine (5 echauffements, 50 mesures)

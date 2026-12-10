@@ -1,0 +1,5 @@
+V4 : MP2_TOKEN=L5-BD754588,SEED=1031095688
+  1_stream : 64 travaux PASS sur 64, pire erreur relative 4.941e-08, pire erreur maximale 3.797e-10
+  2_streams : 64 travaux PASS sur 64, pire erreur relative 4.941e-08, pire erreur maximale 3.797e-10
+  4_streams : 64 travaux PASS sur 64, pire erreur relative 4.941e-08, pire erreur maximale 3.797e-10
+V4 validation : PASS
